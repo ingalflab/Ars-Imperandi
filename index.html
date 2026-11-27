@@ -6,21 +6,20 @@
 <title>Ars Imperandi | Gioco Strategico Roma Antica</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root{--bg:#0d0f12;--card:#16191f;--gold:#d4af37;--gold2:#f1c40f;--red:#991b1b;--text:#f3f4f6;--muted:#9ca3af;--border:rgba(255,255,255,.08)}
+:root{--bg:#0d0f12;--card:rgba(22,25,31,.84);--gold:#d4af37;--gold2:#f1c40f;--text:#f3f4f6;--muted:#cbd5e1;--border:rgba(212,175,55,.25)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',sans-serif;background:radial-gradient(circle at 50% 0%,rgba(212,175,55,.15),transparent 60%),var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center}
+body{font-family:'Inter',sans-serif;background:linear-gradient(rgba(13,15,18,.72),rgba(13,15,18,.88)),url('sfondo.png') center/cover fixed no-repeat;color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center}
 .container{max-width:880px;width:100%;padding:32px 20px}
-.hero{text-align:center;padding:40px 24px;background:var(--card);border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
-.icon{width:88px;height:88px;border-radius:20px;background:#1e222a;border:2px solid var(--gold);box-shadow:0 0 25px rgba(212,175,55,.25);margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:2rem;font-weight:800;color:var(--gold);overflow:hidden}
-.icon img{width:100%;height:100%;object-fit:cover}
-h1{font-family:'Cinzel',serif;font-size:2.5rem;letter-spacing:2px;margin-bottom:8px}
+.hero,.box,.rules,.scr,.guide{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hero{text-align:center;padding:36px 24px 40px;background:var(--card);border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.75)}
+.title-banner{max-width:100%;width:520px;height:auto;margin:0 auto 20px;display:block;border-radius:10px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.8))}
 .sub{color:var(--muted);max-width:560px;margin:0 auto 22px;font-size:1.05rem;line-height:1.5}
 .badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:28px}
-.badge{background:rgba(255,255,255,.05);border:1px solid var(--border);padding:6px 14px;border-radius:50px;font-size:.85rem;color:var(--muted)}
-.badge.v{border-color:rgba(212,175,55,.4);color:var(--gold);background:rgba(212,175,55,.08)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--gold),#b8860b);color:#0d0f12;text-decoration:none;padding:16px 34px;border-radius:12px;font-weight:700;font-size:1.1rem;box-shadow:0 10px 25px rgba(212,175,55,.25);transition:.25s}
+.badge{background:rgba(0,0,0,.45);border:1px solid var(--border);padding:6px 14px;border-radius:50px;font-size:.85rem;color:var(--muted)}
+.badge.v{border-color:rgba(212,175,55,.6);color:var(--gold);background:rgba(212,175,55,.15)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--gold),#b8860b);color:#0d0f12;text-decoration:none;padding:16px 34px;border-radius:12px;font-weight:700;font-size:1.1rem;box-shadow:0 10px 25px rgba(212,175,55,.35);transition:.25s}
 .btn:hover:not(.off){transform:translateY(-2px);background:linear-gradient(135deg,var(--gold2),var(--gold))}
-.btn.off{background:#272b33;color:#6b7280;box-shadow:none;pointer-events:none}
+.btn.off{background:#272b33;color:#9ca3af;box-shadow:none;pointer-events:none}
 .meta{margin-top:12px;font-size:.85rem;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:26px}
 .box{background:var(--card);border:1px solid var(--border);padding:22px;border-radius:16px}
@@ -29,22 +28,21 @@ h1{font-family:'Cinzel',serif;font-size:2.5rem;letter-spacing:2px;margin-bottom:
 .rules{margin-top:26px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px}
 .rules h2{font-family:'Cinzel',serif;color:var(--gold);font-size:1.35rem;margin-bottom:16px;text-align:center}
 .rule-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;font-size:.9rem;color:var(--muted);line-height:1.5}
-.rule-item{background:rgba(255,255,255,.02);padding:14px;border-radius:12px;border-left:3px solid var(--gold)}
+.rule-item{background:rgba(0,0,0,.35);padding:14px;border-radius:12px;border-left:3px solid var(--gold)}
 .rule-item strong{color:#fff;display:block;margin-bottom:4px}
 .screens{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
-.scr{aspect-ratio:9/16;background:var(--card);border:1px dashed rgba(212,175,55,.3);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.8rem;overflow:hidden}
+.scr{aspect-ratio:9/16;background:var(--card);border:1px dashed rgba(212,175,55,.4);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.8rem;overflow:hidden}
 .scr img{width:100%;height:100%;object-fit:cover}
-.guide{margin-top:26px;background:rgba(212,175,55,.06);border:1px solid rgba(212,175,55,.2);border-radius:16px;padding:20px;font-size:.9rem;color:var(--muted);line-height:1.5}
+.guide{margin-top:26px;background:rgba(22,25,31,.9);border:1px solid rgba(212,175,55,.35);border-radius:16px;padding:20px;font-size:.9rem;color:var(--muted);line-height:1.5}
 .guide strong{color:var(--gold)}
-footer{margin-top:auto;padding:24px;font-size:.8rem;color:#6b7280}
-@media(max-width:600px){h1{font-size:1.9rem}.btn{width:100%}.screens{grid-template-columns:1fr}}
+footer{margin-top:auto;padding:24px;font-size:.8rem;color:#9ca3af;text-shadow:0 1px 4px #000}
+@media(max-width:600px){.btn{width:100%}.screens{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="container">
   <div class="hero">
-    <div class="icon">SPQR</div>
-    <h1>ARS IMPERANDI</h1>
+    <img src="titolo.png" alt="Ars Imperandi" class="title-banner">
     <p class="sub">Un grande classico dei giochi da tavolo rivive nell'Antica Roma. Gestisci Ludi, negozia concessioni, schiera gladiatori nei Munera e salda i tuoi debiti prima della <em>Decoctio</em>.</p>
     <div class="badges">
       <span id="vb" class="badge v">Verifica versione...</span>
