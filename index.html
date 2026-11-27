@@ -1,114 +1,96 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ars Imperandi | Download Ufficiale</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: #121212;
-            color: #f0f0f0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-            text-align: center;
-        }
-        .card {
-            background-color: #1e1e1e;
-            padding: 40px;
-            border-radius: 16px;
-            max-width: 500px;
-            width: 100%;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
-        }
-        h1 { margin-top: 0; color: #ffffff; }
-        .version-badge {
-            display: inline-block;
-            background: #2c2c2c;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.9em;
-            color: #4caf50;
-            margin-bottom: 20px;
-        }
-        .btn-download {
-            display: inline-block;
-            background-color: #4caf50;
-            color: white;
-            text-decoration: none;
-            padding: 15px 30px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 1.1em;
-            margin: 20px 0;
-            transition: background 0.3s;
-        }
-        .btn-download:hover { background-color: #43a047; }
-        .btn-download.disabled { background-color: #555; pointer-events: none; }
-        .info-box {
-            background-color: #252525;
-            padding: 15px;
-            border-radius: 8px;
-            font-size: 0.85em;
-            color: #bbb;
-            margin-top: 20px;
-            text-align: left;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ars Imperandi | Download Ufficiale</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root{--bg:#0d0f12;--card:#16191f;--gold:#d4af37;--gold2:#f1c40f;--text:#f3f4f6;--muted:#9ca3af;--border:rgba(255,255,255,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:radial-gradient(circle at 50% 0%,rgba(212,175,55,.15),transparent 60%),var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.container{max-width:860px;width:100%;padding:32px 20px}
+.hero{text-align:center;padding:40px 24px;background:var(--card);border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.icon{width:88px;height:88px;border-radius:20px;background:#1e222a;border:2px solid var(--gold);box-shadow:0 0 25px rgba(212,175,55,.25);margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:2rem;font-weight:800;color:var(--gold);overflow:hidden}
+.icon img{width:100%;height:100%;object-fit:cover}
+h1{font-family:'Cinzel',serif;font-size:2.5rem;letter-spacing:2px;margin-bottom:8px}
+.sub{color:var(--muted);max-width:520px;margin:0 auto 22px;font-size:1.05rem}
+.badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.badge{background:rgba(255,255,255,.05);border:1px solid var(--border);padding:6px 14px;border-radius:50px;font-size:.85rem;color:var(--muted)}
+.badge.v{border-color:rgba(212,175,55,.4);color:var(--gold);background:rgba(212,175,55,.08)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--gold),#b8860b);color:#0d0f12;text-decoration:none;padding:16px 34px;border-radius:12px;font-weight:700;font-size:1.1rem;box-shadow:0 10px 25px rgba(212,175,55,.25);transition:.25s}
+.btn:hover:not(.off){transform:translateY(-2px);background:linear-gradient(135deg,var(--gold2),var(--gold))}
+.btn.off{background:#272b33;color:#6b7280;box-shadow:none;pointer-events:none}
+.meta{margin-top:12px;font-size:.85rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:26px}
+.box{background:var(--card);border:1px solid var(--border);padding:22px;border-radius:16px}
+.box h3{font-family:'Cinzel',serif;color:var(--gold);font-size:1.1rem;margin:8px 0 6px}
+.box p{font-size:.9rem;color:var(--muted);line-height:1.5}
+.screens{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.scr{aspect-ratio:9/16;background:var(--card);border:1px dashed rgba(212,175,55,.3);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.8rem;overflow:hidden}
+.scr img{width:100%;height:100%;object-fit:cover}
+.guide{margin-top:26px;background:rgba(212,175,55,.06);border:1px solid rgba(212,175,55,.2);border-radius:16px;padding:20px;font-size:.9rem;color:var(--muted);line-height:1.5}
+.guide strong{color:var(--gold)}
+footer{margin-top:auto;padding:24px;font-size:.8rem;color:#6b7280}
+@media(max-width:600px){h1{font-size:1.9rem}.btn{width:100%}.screens{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-
-<div class="card">
-    <h1>Ars Imperandi</h1>
-    <div id="version" class="version-badge">Ricerca ultima versione...</div>
-    <p>Scarica l'ultima versione ufficiale per dispositivi Android direttamente dal nostro server.</p>
-    
-    <a id="download-btn" href="#" class="btn-download disabled">Caricamento APK...</a>
-
-    <div class="info-box">
-        <strong>📱 Installazione su Android:</strong><br>
-        Poiché l'app non è scaricata dal Play Store, Android potrebbe chiederti di abilitare l'installazione da <em>"Origini sconosciute"</em> o mostrare un avviso di Play Protect. Clicca su <strong>Installa comunque</strong> per procedere.
+<div class="container">
+  <div class="hero">
+    <div class="icon">AI</div>
+    <h1>ARS IMPERANDI</h1>
+    <p class="sub">Strategia, diplomazia e conquista. Guida il tuo impero verso la gloria direttamente dal tuo smartphone.</p>
+    <div class="badges">
+      <span id="vb" class="badge v">Verifica versione...</span>
+      <span class="badge">🤖 Android 7.0+</span>
+      <span class="badge">🎮 Accesso Anticipato</span>
     </div>
+    <a id="dl" href="#" class="btn off">⬇️ <span id="bt">Caricamento APK...</span></a>
+    <div id="mt" class="meta">Connessione al server in corso...</div>
+  </div>
+
+  <div class="grid">
+    <div class="box"><div>⚔️</div><h3>Strategia Profonda</h3><p>Pianifica ogni mossa, gestisci le risorse e schiera le tue legioni per dominare il campo.</p></div>
+    <div class="box"><div>🏛️</div><h3>Gestione Imperiale</h3><p>Espandi i tuoi confini, stringi alleanze e mantieni l'ordine nelle province conquistate.</p></div>
+    <div class="box"><div>⚡</div><h3>Aggiornamenti Continui</h3><p>Nuove meccaniche, bilanciamenti e contenuti rilasciati costantemente ad ogni build.</p></div>
+  </div>
+
+  <div class="screens">
+    <div class="scr">📸 screen1.png</div>
+    <div class="scr">📸 screen2.png</div>
+    <div class="scr">📸 screen3.png</div>
+  </div>
+
+  <div class="guide">
+    <strong>🛡️ Installazione su Android:</strong> All'apertura del file <strong>.apk</strong>, consenti l'installazione da <em>"Origini sconosciute"</em> o clicca su <strong>Installa comunque</strong> nell'avviso di Play Protect.
+  </div>
 </div>
+<footer>&copy; 2026 Ars Imperandi</footer>
 
 <script>
-    // INSERISCI QUI IL TUO USERNAME GITHUB
-    const repoOwner = "kml-converter"; 
-    const repoName = "Ars-Imperandi---GAME";
-
-    async function fetchLatestRelease() {
-        const versionEl = document.getElementById('version');
-        const btnEl = document.getElementById('download-btn');
-
-        try {
-            const response = await fetch(`https://github.com{repoOwner}/${repoName}/releases/latest`);
-            if (!response.ok) throw new Error("Nessuna release trovata");
-            
-            const data = await response.json();
-            // Cerca il file .apk tra gli allegati della release
-            const apkAsset = data.assets.find(asset => asset.name.endsWith('.apk'));
-
-            if (apkAsset) {
-                versionEl.textContent = `Versione ${data.tag_name}`;
-                btnEl.href = apkAsset.browser_download_url;
-                btnEl.textContent = `Scarica APK (${(apkAsset.size / (1024 * 1024)).toFixed(1)} MB)`;
-                btnEl.classList.remove('disabled');
-            } else {
-                versionEl.textContent = `Versione ${data.tag_name}`;
-                btnEl.textContent = "APK non ancora disponibile";
-            }
-        } catch (error) {
-            versionEl.textContent = "In attesa della prima build";
-            btnEl.textContent = "Nessun file disponibile";
-        }
+const owner = "kml-converter", repo = "Ars-Imperandi---GAME";
+fetch(`https://github.com{owner}/${repo}/releases/latest`)
+  .then(r => { if (!r.ok) throw 0; return r.json(); })
+  .then(d => {
+    const a = d.assets.find(x => x.name.endsWith('.apk'));
+    const dt = new Date(d.published_at).toLocaleDateString('it-IT');
+    if (a) {
+      document.getElementById('vb').textContent = `✨ Versione ${d.tag_name}`;
+      document.getElementById('dl').href = a.browser_download_url;
+      document.getElementById('dl').classList.remove('off');
+      document.getElementById('bt').textContent = `Scarica APK (${(a.size/1048576).toFixed(1)} MB)`;
+      document.getElementById('mt').textContent = `Rilasciato il ${dt} • ${a.name}`;
+    } else {
+      document.getElementById('vb').textContent = `Versione ${d.tag_name}`;
+      document.getElementById('bt').textContent = "APK in arrivo";
     }
-
-    fetchLatestRelease();
+  })
+  .catch(() => {
+    document.getElementById('vb').textContent = "⏳ In attesa della prima build";
+    document.getElementById('bt').textContent = "Nessun file disponibile";
+    document.getElementById('mt').textContent = "La prima versione verrà pubblicata a breve.";
+  });
 </script>
-
 </body>
 </html>
