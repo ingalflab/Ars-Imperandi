@@ -111,7 +111,7 @@ footer{margin-top:auto;padding:24px;font-size:.8rem;color:#9ca3af;text-shadow:0 
 
 <script>
 const REPO = "kml-converter/Ars-Imperandi---GAME";
-const REPO_DL = `https://github.com{REPO}/releases/download`;
+const REPO_DL = "https://github.com" + REPO + "/releases/download";
 
 function applyData(tag, date, univ, arm64, arm32) {
   document.getElementById('vb').textContent = `✨ Versione ${tag}`;
@@ -149,7 +149,7 @@ fetch('latest.json?t=' + Date.now())
   })
   .catch(() => {
     // Legge automaticamente i 3 file reali dell'ultima Release su GitHub (es. Build 30)
-    fetch(`https://github.com{REPO}/releases/latest`)
+    fetch("https://github.com" + REPO + "/releases/latest")
       .then(r => r.json())
       .then(rel => {
         const tag = rel.tag_name;
