@@ -17,10 +17,18 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(rgba(13,15,18,.25
 .badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:28px}
 .badge{background:rgba(0,0,0,.45);border:1px solid var(--border);padding:6px 14px;border-radius:50px;font-size:.85rem;color:var(--muted)}
 .badge.v{border-color:rgba(212,175,55,.6);color:var(--gold);background:rgba(212,175,55,.15)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--gold),#b8860b);color:#0d0f12;text-decoration:none;padding:16px 34px;border-radius:12px;font-weight:700;font-size:1.1rem;box-shadow:0 10px 25px rgba(212,175,55,.35);transition:.25s}
+
+/* Area Pulsanti Download */
+.dl-group{max-width:540px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.dl-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:linear-gradient(135deg,var(--gold),#b8860b);color:#0d0f12;text-decoration:none;padding:15px 24px;border-radius:12px;font-weight:700;font-size:1.05rem;box-shadow:0 10px 25px rgba(212,175,55,.35);transition:.25s;border:1px solid transparent}
 .btn:hover:not(.off){transform:translateY(-2px);background:linear-gradient(135deg,var(--gold2),var(--gold))}
-.btn.off{background:#272b33;color:#9ca3af;box-shadow:none;pointer-events:none}
-.meta{margin-top:12px;font-size:.85rem;color:var(--muted)}
+.btn.sec{background:rgba(0,0,0,.45);color:var(--gold);border:1px solid rgba(212,175,55,.45);box-shadow:none;padding:12px 16px;font-size:.95rem}
+.btn.sec:hover:not(.off){background:rgba(212,175,55,.15);border-color:var(--gold)}
+.btn small{font-size:.75rem;font-weight:500;opacity:.85}
+.btn.off{background:#272b33;color:#9ca3af;border-color:transparent;box-shadow:none;pointer-events:none}
+
+.meta{margin-top:14px;font-size:.85rem;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:26px}
 .box{background:var(--card);border:1px solid var(--border);padding:22px;border-radius:16px}
 .box h3{font-family:'Cinzel',serif;color:var(--gold);font-size:1.1rem;margin:8px 0 6px}
@@ -36,7 +44,7 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(rgba(13,15,18,.25
 .guide{margin-top:26px;background:rgba(22,25,31,.9);border:1px solid rgba(212,175,55,.35);border-radius:16px;padding:20px;font-size:.9rem;color:var(--muted);line-height:1.5}
 .guide strong{color:var(--gold)}
 footer{margin-top:auto;padding:24px;font-size:.8rem;color:#9ca3af;text-shadow:0 1px 4px #000}
-@media(max-width:600px){.btn{width:100%}.screens{grid-template-columns:1fr}}
+@media(max-width:600px){.dl-row{grid-template-columns:1fr}.screens{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -49,7 +57,27 @@ footer{margin-top:auto;padding:24px;font-size:.8rem;color:#9ca3af;text-shadow:0 
       <span class="badge">🎲 Boardgame Digitale</span>
       <span class="badge">🤖 Android 7.0+</span>
     </div>
-    <a id="dl" href="#" class="btn off">⬇️ <span id="bt">Caricamento APK...</span></a>
+
+    <div class="dl-group">
+      <!-- Pulsante Principale ARM64 -->
+      <a id="dl-arm64" href="#" class="btn off">
+        <span>⬇️ <span id="bt-arm64">Caricamento APK...</span></span>
+        <small>Consigliato • Smartphone Android moderni (64-bit)</small>
+      </a>
+
+      <!-- Pulsanti Secondari ARM32 e Universale -->
+      <div class="dl-row">
+        <a id="dl-arm32" href="#" class="btn sec off">
+          <span>📱 <span id="bt-arm32">ARM32</span></span>
+          <small>Dispositivi datati (32-bit)</small>
+        </a>
+        <a id="dl-univ" href="#" class="btn sec off">
+          <span>📦 <span id="bt-univ">Universale</span></span>
+          <small>Tutti i dispositivi / Emulatori</small>
+        </a>
+      </div>
+    </div>
+
     <div id="mt" class="meta">Connessione al server in corso...</div>
   </div>
 
@@ -82,24 +110,56 @@ footer{margin-top:auto;padding:24px;font-size:.8rem;color:#9ca3af;text-shadow:0 
 <footer>&copy; 2026 Ars Imperandi</footer>
 
 <script>
+const REPO_DL = "https://github.com";
+
+// Corregge automaticamente l'URL se BASE_URL nel JSON è rimasto "https://github.com"
+function fixUrl(rawUrl, tag, file) {
+  if (rawUrl && rawUrl.includes('/releases/download/')) return rawUrl;
+  return `${REPO_DL}/${tag}/${file}`;
+}
+
 fetch('latest.json?t=' + Date.now())
   .then(r => { if (!r.ok) throw 0; return r.json(); })
   .then(d => {
     document.getElementById('vb').textContent = `✨ Versione ${d.tag}`;
-    document.getElementById('dl').href = d.url;
-    document.getElementById('dl').classList.remove('off');
-    document.getElementById('bt').textContent = `Scarica APK (${d.size})`;
-    document.getElementById('mt').textContent = `Rilasciato il ${d.date} • ${d.file}`;
+    document.getElementById('mt').textContent = `Rilasciato il ${d.date} • Build ${d.tag}`;
+
+    // 1. Pulsante Universale
+    const btnUniv = document.getElementById('dl-univ');
+    btnUniv.href = fixUrl(d.url, d.tag, d.file);
+    btnUniv.classList.remove('off');
+    document.getElementById('bt-univ').textContent = `Universale (${d.size})`;
+
+    // 2. Pulsante ARM64 (Principale)
+    const btnArm64 = document.getElementById('dl-arm64');
+    if (d.arm64) {
+      btnArm64.href = fixUrl(d.arm64.url, d.tag, d.arm64.file);
+      document.getElementById('bt-arm64').textContent = `Scarica APK ARM64 (${d.arm64.size})`;
+    } else {
+      btnArm64.href = fixUrl(d.url, d.tag, d.file);
+      document.getElementById('bt-arm64').textContent = `Scarica APK (${d.size})`;
+    }
+    btnArm64.classList.remove('off');
+
+    // 3. Pulsante ARM32
+    const btnArm32 = document.getElementById('dl-arm32');
+    if (d.arm32) {
+      btnArm32.href = fixUrl(d.arm32.url, d.tag, d.arm32.file);
+      btnArm32.classList.remove('off');
+      document.getElementById('bt-arm32').textContent = `ARM32 (${d.arm32.size})`;
+    }
   })
   .catch(() => {
     document.getElementById('vb').textContent = "✨ Versione v1.0.0.21";
-    document.getElementById('dl').href = "https://github.com";
-    document.getElementById('dl').classList.remove('off');
-    document.getElementById('bt').textContent = "Scarica APK";
+    const fallbackUrl = `${REPO_DL}/v1.0.0.21/ArsImperandi-v1.0.0.21.apk`;
+    ['dl-arm64', 'dl-arm32', 'dl-univ'].forEach(id => {
+      const el = document.getElementById(id);
+      el.href = fallbackUrl;
+      el.classList.remove('off');
+    });
+    document.getElementById('bt-arm64').textContent = "Scarica APK";
     document.getElementById('mt').textContent = "Rilasciato il 27/11/2026 • ArsImperandi-v1.0.0.21.apk";
   });
 </script>
-
-
 </body>
 </html>
