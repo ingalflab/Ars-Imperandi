@@ -83,9 +83,11 @@ footer{margin-top:auto;padding:24px;font-size:.8rem;color:#9ca3af;text-shadow:0 
 
 <script>
 const owner = "kml-converter", repo = "Ars-Imperandi---GAME";
-fetch(`https://github.com{owner}/${repo}/releases/latest`)
-  .then(r => { if (!r.ok) throw 0; return r.json(); })
-  .then(d => {
+fetch(`https://github.com{owner}/${repo}/releases`)
+  .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(list => {
+    const d = list[0];
+    if (!d) throw new Error("Nessuna release");
     const a = d.assets.find(x => x.name.endsWith('.apk'));
     const dt = new Date(d.published_at).toLocaleDateString('it-IT');
     if (a) {
@@ -96,14 +98,15 @@ fetch(`https://github.com{owner}/${repo}/releases/latest`)
       document.getElementById('mt').textContent = `Rilasciato il ${dt} • ${a.name}`;
     } else {
       document.getElementById('vb').textContent = `Versione ${d.tag_name}`;
-      document.getElementById('bt').textContent = "APK in arrivo";
+      document.getElementById('bt').textContent = "APK non trovato negli asset";
     }
   })
-  .catch(() => {
-    document.getElementById('vb').textContent = "⏳ In attesa della prima build";
-    document.getElementById('bt').textContent = "Nessun file disponibile";
-    document.getElementById('mt').textContent = "La prima versione verrà pubblicata a breve.";
+  .catch(err => {
+    document.getElementById('vb').textContent = "⏳ Errore caricamento";
+    document.getElementById('bt').textContent = "Riprova più tardi";
+    document.getElementById('mt').textContent = "Dettaglio: " + err.message;
   });
 </script>
+
 </body>
 </html>
