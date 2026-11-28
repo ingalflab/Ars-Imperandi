@@ -110,56 +110,62 @@ footer{margin-top:auto;padding:24px;font-size:.8rem;color:#9ca3af;text-shadow:0 
 <footer>&copy; 2026 Ars Imperandi</footer>
 
 <script>
-const REPO_DL = "https://github.com";
+const REPO = "kml-converter/Ars-Imperandi---GAME";
+const REPO_DL = `https://github.com{REPO}/releases/download`;
 
-// Corregge automaticamente l'URL se BASE_URL nel JSON è rimasto "https://github.com"
-function fixUrl(rawUrl, tag, file) {
-  if (rawUrl && rawUrl.includes('/releases/download/')) return rawUrl;
-  return `${REPO_DL}/${tag}/${file}`;
+function applyData(tag, date, univ, arm64, arm32) {
+  document.getElementById('vb').textContent = `✨ Versione ${tag}`;
+  document.getElementById('mt').textContent = `Rilasciato il ${date} • Build ${tag}`;
+
+  const btnUniv = document.getElementById('dl-univ');
+  btnUniv.href = univ.url;
+  btnUniv.classList.remove('off');
+  document.getElementById('bt-univ').textContent = `Universale (${univ.size})`;
+
+  const btnArm64 = document.getElementById('dl-arm64');
+  btnArm64.href = arm64 ? arm64.url : univ.url;
+  btnArm64.classList.remove('off');
+  document.getElementById('bt-arm64').textContent = arm64 ? `Scarica APK ARM64 (${arm64.size})` : `Scarica APK (${univ.size})`;
+
+  if (arm32) {
+    const btnArm32 = document.getElementById('dl-arm32');
+    btnArm32.href = arm32.url;
+    btnArm32.classList.remove('off');
+    document.getElementById('bt-arm32').textContent = `ARM32 (${arm32.size})`;
+  }
 }
 
 fetch('latest.json?t=' + Date.now())
   .then(r => { if (!r.ok) throw 0; return r.json(); })
   .then(d => {
-    document.getElementById('vb').textContent = `✨ Versione ${d.tag}`;
-    document.getElementById('mt').textContent = `Rilasciato il ${d.date} • Build ${d.tag}`;
-
-    // 1. Pulsante Universale
-    const btnUniv = document.getElementById('dl-univ');
-    btnUniv.href = fixUrl(d.url, d.tag, d.file);
-    btnUniv.classList.remove('off');
-    document.getElementById('bt-univ').textContent = `Universale (${d.size})`;
-
-    // 2. Pulsante ARM64 (Principale)
-    const btnArm64 = document.getElementById('dl-arm64');
-    if (d.arm64) {
-      btnArm64.href = fixUrl(d.arm64.url, d.tag, d.arm64.file);
-      document.getElementById('bt-arm64').textContent = `Scarica APK ARM64 (${d.arm64.size})`;
-    } else {
-      btnArm64.href = fixUrl(d.url, d.tag, d.file);
-      document.getElementById('bt-arm64').textContent = `Scarica APK (${d.size})`;
-    }
-    btnArm64.classList.remove('off');
-
-    // 3. Pulsante ARM32
-    const btnArm32 = document.getElementById('dl-arm32');
-    if (d.arm32) {
-      btnArm32.href = fixUrl(d.arm32.url, d.tag, d.arm32.file);
-      btnArm32.classList.remove('off');
-      document.getElementById('bt-arm32').textContent = `ARM32 (${d.arm32.size})`;
-    }
+    const fix = (u, f) => (u && u.includes('/releases/download/')) ? u : `${REPO_DL}/${d.tag}/${f}`;
+    applyData(
+      d.tag,
+      d.date,
+      { url: fix(d.url, d.file), size: d.size },
+      d.arm64 ? { url: fix(d.arm64.url, d.arm64.file), size: d.arm64.size } : null,
+      d.arm32 ? { url: fix(d.arm32.url, d.arm32.file), size: d.arm32.size } : null
+    );
   })
   .catch(() => {
-    document.getElementById('vb').textContent = "✨ Versione v1.0.0.21";
-    const fallbackUrl = `${REPO_DL}/v1.0.0.21/ArsImperandi-v1.0.0.21.apk`;
-    ['dl-arm64', 'dl-arm32', 'dl-univ'].forEach(id => {
-      const el = document.getElementById(id);
-      el.href = fallbackUrl;
-      el.classList.remove('off');
-    });
-    document.getElementById('bt-arm64').textContent = "Scarica APK";
-    document.getElementById('mt').textContent = "Rilasciato il 27/11/2026 • ArsImperandi-v1.0.0.21.apk";
+    // Legge automaticamente i 3 file reali dell'ultima Release su GitHub (es. Build 30)
+    fetch(`https://github.com{REPO}/releases/latest`)
+      .then(r => r.json())
+      .then(rel => {
+        const tag = rel.tag_name;
+        const date = new Date(rel.published_at).toLocaleDateString('it-IT');
+        const findAsset = (suffix) => {
+          const a = rel.assets.find(x => x.name.endsWith(suffix));
+          return a ? { url: a.browser_download_url, size: Math.round(a.size / 1048576) + ' MB' } : null;
+        };
+        const arm64 = findAsset('-ARM64.apk');
+        const arm32 = findAsset('-ARM32.apk');
+        const univ = rel.assets.find(x => x.name.endsWith('.apk') && !x.name.includes('-ARM'));
+        const univObj = univ ? { url: univ.browser_download_url, size: Math.round(univ.size / 1048576) + ' MB' } : arm64;
+        applyData(tag, date, univObj, arm64, arm32);
+      });
   });
 </script>
+
 </body>
 </html>
