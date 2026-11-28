@@ -82,31 +82,24 @@ footer{margin-top:auto;padding:24px;font-size:.8rem;color:#9ca3af;text-shadow:0 
 <footer>&copy; 2026 Ars Imperandi</footer>
 
 <script>
-const owner = "kml-converter", repo = "Ars-Imperandi---GAME";
-fetch(`https://github.com{owner}/${repo}/releases`)
-  .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-  .then(list => {
-    const d = list[0];
-    if (!d) throw new Error("Nessuna release");
-    const a = d.assets.find(x => x.name.endsWith('.apk'));
-    const dt = new Date(d.published_at).toLocaleDateString('it-IT');
-    if (a) {
-      document.getElementById('vb').textContent = `✨ Versione ${d.tag_name}`;
-      document.getElementById('dl').href = a.browser_download_url;
-      document.getElementById('dl').classList.remove('off');
-      document.getElementById('bt').textContent = `Scarica APK (${(a.size/1048576).toFixed(1)} MB)`;
-      document.getElementById('mt').textContent = `Rilasciato il ${dt} • ${a.name}`;
-    } else {
-      document.getElementById('vb').textContent = `Versione ${d.tag_name}`;
-      document.getElementById('bt').textContent = "APK non trovato negli asset";
-    }
+fetch('latest.json?t=' + Date.now())
+  .then(r => { if (!r.ok) throw 0; return r.json(); })
+  .then(d => {
+    document.getElementById('vb').textContent = `✨ Versione ${d.tag}`;
+    document.getElementById('dl').href = d.url;
+    document.getElementById('dl').classList.remove('off');
+    document.getElementById('bt').textContent = `Scarica APK (${d.size})`;
+    document.getElementById('mt').textContent = `Rilasciato il ${d.date} • ${d.file}`;
   })
-  .catch(err => {
-    document.getElementById('vb').textContent = "⏳ Errore caricamento";
-    document.getElementById('bt').textContent = "Riprova più tardi";
-    document.getElementById('mt').textContent = "Dettaglio: " + err.message;
+  .catch(() => {
+    document.getElementById('vb').textContent = "✨ Versione v1.0.0.21";
+    document.getElementById('dl').href = "https://github.com";
+    document.getElementById('dl').classList.remove('off');
+    document.getElementById('bt').textContent = "Scarica APK";
+    document.getElementById('mt').textContent = "Rilasciato il 27/11/2026 • ArsImperandi-v1.0.0.21.apk";
   });
 </script>
+
 
 </body>
 </html>
