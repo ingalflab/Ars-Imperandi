@@ -1,17 +1,17 @@
 {
-  "tag": "v1.0.0.110",
+  "tag": "v1.0.0.111",
   "date": "04/12/2026",
-  "file": "ArsImperandi-v1.0.0.110.apk",
+  "file": "ArsImperandi-v1.0.0.111.apk",
   "size": "65 MB",
-  "url": "https://github.com/v1.0.0.110/ArsImperandi-v1.0.0.110.apk",
+  "url": "https://github.com/v1.0.0.111/ArsImperandi-v1.0.0.111.apk",
   "arm64": {
-    "file": "ArsImperandi-v1.0.0.110-ARM64.apk",
+    "file": "ArsImperandi-v1.0.0.111-ARM64.apk",
     "size": "26 MB",
-    "url": "https://github.com/v1.0.0.110/ArsImperandi-v1.0.0.110-ARM64.apk"
+    "url": "https://github.com/v1.0.0.111/ArsImperandi-v1.0.0.111-ARM64.apk"
   },
   "arm32": {
-    "file": "ArsImperandi-v1.0.0.110-ARM32.apk",
+    "file": "ArsImperandi-v1.0.0.111-ARM32.apk",
     "size": "23 MB",
-    "url": "https://github.com/v1.0.0.110/ArsImperandi-v1.0.0.110-ARM32.apk"
+    "url": "https://github.com/v1.0.0.111/ArsImperandi-v1.0.0.111-ARM32.apk"
   }
 }
