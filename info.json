@@ -1,0 +1,42 @@
+{
+  "accent": "#d4af37",
+  "banner": "titolo.png",
+  "description": "L'atmosfera dei grandi giochi da tavolo rivive in quest'app ambientata nell'Antica Roma. Gestisci Ludi, negozia concessioni, schiera gladiatori nei Munera e salda i tuoi debiti prima della Decoctio.",
+  "badges": ["🎲 Boardgame Digitale", "🤖 Android 7.0+"],
+  "features": [
+    {
+      "icon": "⚔️",
+      "title": "Ludi e Munera",
+      "text": "Cattura schiavi nelle province, addestrali nei tuoi Ludi per 4 sesterzi a testa e falli combattere nelle arene di Roma."
+    },
+    {
+      "icon": "🏛️",
+      "title": "Concessioni e Aste",
+      "text": "Contenditi Villa Rustica, Argentaria e Bacini Servili tra Emporium, Foro delle Aste e Loggia degli Argentarii."
+    },
+    {
+      "icon": "⚖️",
+      "title": "Sfide e Decoctio",
+      "text": "Sfida gli avversari per strappare concessioni esaurite, gestisci i sesterzi con astuzia ed evita la bancarotta."
+    }
+  ],
+  "blocksTitle": "📜 Compendio delle Regole",
+  "blocks": [
+    {
+      "title": "🎯 Obiettivo",
+      "text": "Raggiungi il traguardo della tua fazione (Familia Iuliana, Salvio Capito, Amazzoni, ecc.) e salda tutti i debiti."
+    },
+    {
+      "title": "🎲 Turno di Gioco",
+      "text": "Scegli 1 o 2 dadi e muovi in senso orario. Pesca carte dagli eventi Acta Urbis (rosso) ed Edictum Mercatorum (azzurro)."
+    },
+    {
+      "title": "💰 Affari e Mercato",
+      "text": "All'Emporium compra il primo che arriva; al Foro delle Aste e in Loggia il primo arrivato attende un turno."
+    },
+    {
+      "title": "🔥 Sfida e Bancarotta",
+      "text": "Paga la penale in anticipo per sfidare un rivale sulle concessioni esaurite. Se non puoi pagare, cadi in Decoctio ed esci!"
+    }
+  ]
+}
