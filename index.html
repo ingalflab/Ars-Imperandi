@@ -1,10 +1,10 @@
-Tu<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ars Imperandi | Gioco Strategico Roma Antica</title>
-<link href="https://googleapis.com" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0d0f12;--card:rgba(22,25,31,.84);--gold:#d4af37;--gold2:#f1c40f;--text:#f3f4f6;--muted:#cbd5e1;--border:rgba(212,175,55,.25)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -108,7 +108,7 @@ footer{margin-top:auto;padding:24px;font-size:.8rem;color:#9ca3af;text-shadow:0 
     <strong>🛡️ Installazione su Android:</strong> All'apertura del file <strong>.apk</strong>, consenti l'installazione da <em>"Origini sconosciute"</em> o clicca su <strong>Installa comunque</strong> nell'avviso di Play Protect.
   </div>
 </div>
-<footer>&copy; 2026 Ars Imperandi</footer>
+<footer>&copy; 2026 AlfLab</footer>
 
 <script>
 const REPO = "kml-converter/Ars-Imperandi---GAME";
@@ -150,7 +150,7 @@ fetch('latest.json?t=' + Date.now())
   })
   .catch(() => {
     // Legge automaticamente i 3 file reali dell'ultima Release su GitHub (es. Build 30)
-    fetch("https://github.com" + REPO + "/releases/latest")
+    fetch("https://api.github.com/repos/" + REPO + "/releases/latest")
       .then(r => r.json())
       .then(rel => {
         const tag = rel.tag_name;
