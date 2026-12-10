@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ARS-IMPERANDI | AlfLab</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='54' fill='%23fff' stroke='%236e56ff' stroke-width='8'/%3E%3Cg fill='none' stroke='%23ff2e55' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 48L20 60l8 12M92 48l8 12-8 12'/%3E%3Cpath d='M37 79L47 41l10 38M40.5 66h13M66 41v38h17'/%3E%3C/g%3E%3C/svg%3E">
+  <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='54' fill='%23fff' stroke='%236e56ff' stroke-width='8'/%3E%3Cg fill='none' stroke='%23ff2e55' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 48L20 60l8 12M92 48l8 12-8 12'/%3E%3Cpath d='M37 79L47 41l10 38M40.5 66h13M66 41v38h17'/%3E%3C/g%3E%3C/svg%3E">
   <style>
     :root {
       --bg: #0d1117;
@@ -397,6 +397,19 @@
     const OWNER = "ingalflab";
     const REPO = "Ars-Imperandi";
 
+    function setFavicon(src) {
+      if (!src) return;
+      const fav = document.getElementById("favicon");
+      if (!fav) return;
+      const lower = src.toLowerCase();
+      if (lower.endsWith(".svg")) fav.type = "image/svg+xml";
+      else if (lower.endsWith(".ico")) fav.type = "image/x-icon";
+      else if (lower.endsWith(".webp")) fav.type = "image/webp";
+      else if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) fav.type = "image/jpeg";
+      else fav.type = "image/png";
+      fav.href = `${src}?v=${Date.now()}`;
+    }
+
     function tryImages(candidates) {
       return new Promise(resolve => {
         let i = 0;
@@ -451,6 +464,7 @@
         const iconEl = document.getElementById("app-icon");
         iconEl.src = iconSrc;
         iconEl.style.display = "block";
+        setFavicon(iconSrc);
       }
     });
 
@@ -472,6 +486,7 @@
               const iconEl = document.getElementById("app-icon");
               iconEl.src = src;
               iconEl.style.display = "block";
+              setFavicon(src);
             }
           });
         }
