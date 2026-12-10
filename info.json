@@ -1,42 +1,64 @@
 {
   "accent": "#d4af37",
+  "accentDark": "#8c6d12",
+  "icon": "icona.png",
   "banner": "titolo.png",
-  "description": "L'atmosfera dei grandi giochi da tavolo rivive in quest'app ambientata nell'Antica Roma. Gestisci Ludi, negozia concessioni, schiera gladiatori nei Munera e salda i tuoi debiti prima della Decoctio.",
-  "badges": ["🎲 Boardgame Digitale", "🤖 Android 7.0+"],
+  "description": "L'atmosfera dei grandi giochi da tavolo rivive in quest'app a turni ambientata nell'Antica Roma. Gestisci Ludi, negozia concessioni, schiera gladiatori nei Munera e salda i tuoi debiti prima della Decoctio.",
+  "badges": [
+    "Boardgame a Turni",
+    "Antica Roma",
+    "Android 7.0+"
+  ],
   "features": [
     {
-      "icon": "⚔️",
+      "icon": "01",
       "title": "Ludi e Munera",
       "text": "Cattura schiavi nelle province, addestrali nei tuoi Ludi per 4 sesterzi a testa e falli combattere nelle arene di Roma."
     },
     {
-      "icon": "🏛️",
+      "icon": "02",
       "title": "Concessioni e Aste",
       "text": "Contenditi Villa Rustica, Argentaria e Bacini Servili tra Emporium, Foro delle Aste e Loggia degli Argentarii."
     },
     {
-      "icon": "⚖️",
+      "icon": "03",
       "title": "Sfide e Decoctio",
       "text": "Sfida gli avversari per strappare concessioni esaurite, gestisci i sesterzi con astuzia ed evita la bancarotta."
     }
   ],
-  "blocksTitle": "📜 Compendio delle Regole",
+  "blocksTitle": "Compendio delle Regole",
   "blocks": [
     {
-      "title": "🎯 Obiettivo",
+      "title": "Obiettivo",
       "text": "Raggiungi il traguardo della tua fazione (Familia Iuliana, Salvio Capito, Amazzoni, ecc.) e salda tutti i debiti."
     },
     {
-      "title": "🎲 Turno di Gioco",
+      "title": "Turno di Gioco",
       "text": "Scegli 1 o 2 dadi e muovi in senso orario. Pesca carte dagli eventi Acta Urbis (rosso) ed Edictum Mercatorum (azzurro)."
     },
     {
-      "title": "💰 Affari e Mercato",
+      "title": "Affari e Mercato",
       "text": "All'Emporium compra il primo che arriva; al Foro delle Aste e in Loggia il primo arrivato attende un turno."
     },
     {
-      "title": "🔥 Sfida e Bancarotta",
+      "title": "Sfida e Bancarotta",
       "text": "Paga la penale in anticipo per sfidare un rivale sulle concessioni esaurite. Se non puoi pagare, cadi in Decoctio ed esci!"
     }
   ]
+}
+```[cite: 1, 4]
+
+Se vuoi far sembrare `01`, `02`, `03` un piccolo tag in stile "codice/capitolo" invece di un numero grande, nel CSS di `index.html` puoi cambiare `.box-icon` in questo modo:
+
+```css
+.box-icon {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  padding: 2px 8px;
+  border-radius: 999px;
 }
