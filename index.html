@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ARS-IMPERANDI| AlfLab</title>
+  <title>ARS-IMPERANDI | AlfLab</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='54' fill='%23fff' stroke='%236e56ff' stroke-width='8'/%3E%3Cg fill='none' stroke='%23ff2e55' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 48L20 60l8 12M92 48l8 12-8 12'/%3E%3Cpath d='M37 79L47 41l10 38M40.5 66h13M66 41v38h17'/%3E%3C/g%3E%3C/svg%3E">
   <style>
     :root {
@@ -40,6 +40,24 @@
       text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     }
+
+    /* Icona App con bagliore e rotazione al passaggio (stile XML Converter) */
+    .app-icon {
+      display: none;
+      width: 104px;
+      height: 104px;
+      object-fit: contain;
+      margin: 0 auto 18px;
+      border-radius: 22px;
+      filter: drop-shadow(0 0 16px color-mix(in srgb, var(--accent) 40%, transparent));
+      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.4s ease;
+      cursor: pointer;
+    }
+    .app-icon:hover {
+      transform: scale(1.14) rotate(-6deg);
+      filter: drop-shadow(0 0 26px color-mix(in srgb, var(--accent) 75%, transparent));
+    }
+
     .title-banner {
       display: none;
       max-width: 100%;
@@ -79,15 +97,15 @@
       font-weight: 600;
     }
 
-    /* Area Download */
-    .dl-group { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    /* Area Download con Pulsanti Luminosi */
+    .dl-group { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
     .dl-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
     .btn {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 4px;
       background: linear-gradient(135deg, var(--accent), var(--accent-dark));
       color: #08121e;
       text-decoration: none;
@@ -95,20 +113,46 @@
       border-radius: 12px;
       font-weight: 700;
       font-size: 1rem;
-      transition: transform 0.15s ease, filter 0.2s ease;
+      border: 1px solid transparent;
+      box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 25%, transparent);
+      transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.25s ease, color 0.2s ease;
     }
-    .btn:hover:not(.off) { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-title {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-title svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+    .btn:hover:not(.off) {
+      background: #ffffff;
+      color: #08121e;
+      transform: translateY(-2px);
+      box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 65%, transparent), 0 6px 20px rgba(255, 255, 255, 0.25);
+    }
     .btn.sec {
-      background: rgba(0, 0, 0, 0.38);
+      background: rgba(0, 0, 0, 0.42);
       color: var(--text);
       border: 1px solid var(--border);
+      box-shadow: none;
       padding: 11px 14px;
       font-size: 0.9rem;
       font-weight: 600;
     }
-    .btn.sec:hover:not(.off) { border-color: var(--accent); color: var(--accent); }
+    .btn.sec:hover:not(.off) {
+      background: color-mix(in srgb, var(--accent) 16%, #0d1117);
+      border-color: var(--accent);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 40%, transparent);
+    }
     .btn small { font-size: 0.76rem; font-weight: 500; opacity: 0.85; }
-    .btn.off { opacity: 0.5; pointer-events: none; }
+    .btn.off { opacity: 0.5; pointer-events: none; box-shadow: none; }
 
     .meta { margin-top: 14px; font-size: 0.82rem; color: var(--muted); }
     .links-row {
@@ -272,22 +316,12 @@
     .brand-name { display: block; font-size: 0.95rem; font-weight: 700; transition: color 0.2s; }
     .brand-slogan { display: block; font-size: 0.75rem; color: var(--muted); }
     .footer-right { display: flex; align-items: center; gap: 12px; }
-    .mail-btn {
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 5px 11px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .mail-btn:hover { border-color: var(--accent); color: var(--text); }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="hero">
+      <img id="app-icon" class="app-icon" alt="Icona ARS-IMPERANDI">
       <img id="hero-banner" class="title-banner" alt="ARS-IMPERANDI">
       <h1 id="hero-title">ARS-IMPERANDI</h1>
       <p class="sub" id="hero-sub">__DESCRIPTION__</p>
@@ -405,10 +439,18 @@
       });
     }
 
-    // --- 1. SFONDO AUTOMATICO (se presente nella cartella) ---
+    // --- 1. SFONDO E ICONA APP AUTOMATICI ---
     tryImages(["sfondo.png", "sfondo.jpg", "sfondo.webp"]).then(bgSrc => {
       if (bgSrc) {
         document.body.style.background = `linear-gradient(rgba(13, 17, 23, 0.45), rgba(13, 17, 23, 0.72)), url('${bgSrc}') center / cover fixed no-repeat`;
+      }
+    });
+
+    tryImages(["icona.png", "Icona.png", "icon.png", "logo.png", "icon.svg"]).then(iconSrc => {
+      if (iconSrc) {
+        const iconEl = document.getElementById("app-icon");
+        iconEl.src = iconSrc;
+        iconEl.style.display = "block";
       }
     });
 
@@ -422,6 +464,16 @@
             "--accent-dark",
             info.accentDark || `color-mix(in srgb, ${info.accent} 72%, #000)`
           );
+        }
+
+        if (info.icon) {
+          tryImages([info.icon]).then(src => {
+            if (src) {
+              const iconEl = document.getElementById("app-icon");
+              iconEl.src = src;
+              iconEl.style.display = "block";
+            }
+          });
         }
 
         if (info.banner) {
@@ -580,7 +632,13 @@
       a.href = item.url;
 
       const title = document.createElement("span");
-      title.textContent = isPrimary ? `⬇️ Scarica ${item.name}` : `${item.info.icon} ${item.name}`;
+      title.className = "btn-title";
+
+      if (isPrimary) {
+        title.innerHTML = `<svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span>Scarica ${item.name}</span>`;
+      } else {
+        title.textContent = `${item.info.icon} ${item.name}`;
+      }
 
       const sub = document.createElement("small");
       const sizePart = item.sizeLabel ? ` • ${item.sizeLabel}` : "";
