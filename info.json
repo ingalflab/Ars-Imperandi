@@ -46,11 +46,7 @@
     }
   ]
 }
-```[cite: 1, 4]
 
-Se vuoi far sembrare `01`, `02`, `03` un piccolo tag in stile "codice/capitolo" invece di un numero grande, nel CSS di `index.html` puoi cambiare `.box-icon` in questo modo:
-
-```css
 .box-icon {
   display: inline-block;
   font-size: 0.75rem;
