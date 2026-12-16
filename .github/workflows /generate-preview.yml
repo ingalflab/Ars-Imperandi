@@ -1,6 +1,7 @@
 name: Generate Screenshots & Video Preview
 
 on:
+  push:
   workflow_dispatch:
   # Se vuoi che parta da solo ogni volta che pubblichi una nuova Release, scommenta queste 2 righe:
   # release:
